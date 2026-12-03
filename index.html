@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Information System - manage personal records in one place." />
+  <title>Personal Information System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="PIS home">
+        <span class="brand-mark">P</span>
+        <span><strong>Personal</strong><small>Information System</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+      <button class="nav-item" data-view="records"><span class="nav-icon">▤</span> Personal Records</button>
+      <div class="sidebar-note">
+        <span class="note-dot"></span>
+        <div><strong>Local & private</strong><small>Your records stay in this browser.</small></div>
+      </div>
+      <div class="sidebar-footer">PIS · Student Project</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">P</span><strong>PIS</strong></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="page-name">Dashboard</strong></div>
+        <div class="top-actions"><span class="status-pill"><i></i> System ready</span></div>
+      </header>
+
+      <section class="page active-page" id="dashboard-view">
+        <div class="welcome-row">
+          <div><p class="eyebrow">PERSONAL INFORMATION SYSTEM</p><h1>Good day<span class="period">.</span></h1><p class="subheading">Keep important personal information organised and easy to find.</p></div>
+          <button class="primary-btn" id="add-record-top"><span>＋</span> Add new record</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card stat-primary"><div class="stat-top"><span>Total records</span><span class="stat-symbol">▤</span></div><strong id="total-count">0</strong><small>Personal profiles stored</small></article>
+          <article class="stat-card"><div class="stat-top"><span>With email</span><span class="stat-symbol blue">✉</span></div><strong id="email-count">0</strong><small>Records with an email address</small></article>
+          <article class="stat-card"><div class="stat-top"><span>With phone</span><span class="stat-symbol coral">☎</span></div><strong id="phone-count">0</strong><small>Records with a phone number</small></article>
+        </div>
+        <section class="content-card">
+          <div class="section-heading"><div><h2>Recent records</h2><p>Your latest saved personal profiles.</p></div><button class="text-btn" data-go="records">View all records <span>→</span></button></div>
+          <div id="recent-records" class="recent-list"></div>
+        </section>
+        <div class="info-banner"><div class="info-icon">✦</div><div><strong>A simple place for essential information</strong><p>Add, update, search and manage personal records from one clean dashboard.</p></div></div>
+      </section>
+
+      <section class="page" id="records-view">
+        <div class="welcome-row records-heading">
+          <div><p class="eyebrow">YOUR DIRECTORY</p><h1>Personal records<span class="period">.</span></h1><p class="subheading">Manage the information you have saved.</p></div>
+          <button class="primary-btn" id="add-record-list"><span>＋</span> Add new record</button>
+        </div>
+        <div class="content-card">
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search by name, email or phone..." aria-label="Search records"></div><span class="result-count" id="result-count">0 records</span></div>
+          <div id="all-records" class="records-grid"></div>
+        </div>
+      </section>
+
+      <footer class="main-footer">Personal Information System <span>•</span> Academic project</footer>
+    </main>
+  </div>
+
+  <dialog id="record-dialog">
+    <form id="record-form" method="dialog">
+      <div class="dialog-header"><div><p class="eyebrow">PERSONAL PROFILE</p><h2 id="dialog-title">Add new record</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="record-id">
+      <div class="form-grid">
+        <label class="full">Full name <span>*</span><input id="full-name" required maxlength="80" placeholder="e.g. Aanya Sharma"></label>
+        <label>Email address<input id="email" type="email" maxlength="120" placeholder="name@example.com"></label>
+        <label>Phone number<input id="phone" type="tel" maxlength="20" placeholder="+91 98765 43210"></label>
+        <label>Date of birth<input id="dob" type="date"></label>
+        <label>Gender<select id="gender"><option value="">Select (optional)</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+        <label class="full">Address<textarea id="address" rows="2" maxlength="250" placeholder="Street, city, state..."></textarea></label>
+        <label class="full">Notes<textarea id="notes" rows="2" maxlength="500" placeholder="Additional information (optional)"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Cancel</button><button type="submit" class="primary-btn">Save record</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
